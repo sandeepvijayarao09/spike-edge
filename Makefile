@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 
 .PHONY: all detection reduction embedded report test c
-all: detection reduction embedded report  # `make real` adds the real-data check (4.7 GB download)
+all: detection reduction embedded report  # `make real` adds the real-data check (~31 GB Yger download + streamed cortex)
 
 detection:   ## generate data, baselines, train + quantize models (~8 min on an M-series Mac)
 	$(PY) scripts/01_detection.py | tee results/detection.log
