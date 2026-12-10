@@ -316,13 +316,16 @@ Secondary, Cortex-M4 **estimate** (cycles only; MCU power depends on the part, s
 <!-- END embedded -->
 
 * **Measured**:
-  * C/Python bit-exactness on 6.4 M synthetic samples per model and on all 5 real electrodes.
+  * C/Python bit-exactness on 6.4 M synthetic samples per model, and (MLP-8 only) on all 77/77 native
+    real electrodes (`c_bitexact` in `results/real_paired_gt.json`).
   * A 2³² sample-counter wrap test (59.6 h at 20 kHz).
   * Host latency on an Apple M5 Pro (`cc -O2`, median of 15 runs).
   * Cortex-M4 section sizes from `clang --target=thumbv7em-none-eabihf -mcpu=cortex-m4 -Os`. CI repeats
     this with `arm-none-eabi-gcc` and fails if `.text` reaches 2 KiB.
 * **Estimated**: MHz per channel on an M4, and ASIC energy at an assumed pJ/op. Neither was run on
-  hardware. No dev board was available, and no QEMU/ARM toolchain was installed for cycle counting.
+  hardware. The 0.1–1.0 pJ/op range is an unsourced, illustrative assumption (`PJ_PER_OP` in
+  `scripts/03_embedded.py`); the mW column is not a measured or cited power figure. No dev board was
+  available, and no QEMU/ARM toolchain was installed for cycle counting.
 * **Memory**: per-channel state is 136 B, including a 32-entry int16 ring (exactly the classifier window).
   Activation scratch is 2 × 128 B on the stack, shared by all channels; `se_model_run` is reentrant.
 

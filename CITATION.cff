@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "spike-edge: spike detection and data reduction under implant-like compute and bandwidth limits"
+authors:
+  - family-names: Vijayarao
+    given-names: Sandeep
+type: software
+license: MIT
+repository-code: "https://github.com/sandeepvijayarao09/spike-edge"
+version: 0.1.0
